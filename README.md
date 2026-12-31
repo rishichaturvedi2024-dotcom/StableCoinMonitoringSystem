@@ -1,32 +1,26 @@
-# 🪙 Stablecoin Risk & Liquidity Monitoring System
+# Stablecoin risk monitor (prototype)
 
-AI-powered real-time risk assessment and monitoring platform for stablecoins using machine learning and multi-exchange data aggregation.
+A hackathon prototype of a dashboard for stablecoin risk: a Next.js frontend, an Express API and a Python service in one monorepo.
 
-## 🏆 Hackathon Features
+## Status: a prototype, mostly with sample data
 
-This platform demonstrates cutting-edge AI/ML capabilities for stablecoin risk monitoring:
+Do not use it to make financial decisions. What each part really does today:
 
-- **🎯 AI Risk Scoring**: XGBoost ML model with 85%+ accuracy for depeg prediction
-- **📊 Liquidity Forecasting**: LSTM model predicting liquidity across 1h/1d/1w/1m horizons
-- **🚨 Anomaly Detection**: Isolation Forest detecting abnormal market conditions in real-time
-- **🔍 Multi-Exchange Coverage**: Binance, Coinbase, Kraken real-time data aggregation
-- **🧮 Advanced Features**: 7 risk features + 5 liquidity features + 8 anomaly features
-- **⚡ Real-Time Monitoring**: WebSocket alerts and sub-500ms response times
-- **🎭 Stress Testing**: Demo depeg scenarios (SVB crisis, UST collapse simulations)
-- **🚀 Production-Ready**: Scalable architecture with Python ML services + TypeScript API
+| Part | State |
+|---|---|
+| Dashboard layout, coin pages, alerts page | Working interface |
+| Dashboard totals and risk categories | Fixed sample values in the page |
+| Capital flows | Ten sample events by default (`capitalFlowsService.ts`) |
+| Risk score from `POST /assess` | Always 15.0. The trained model is not connected (`main.py`) |
+| Anomaly score | Random numbers (`routes/anomalies.ts`) |
+| Models in `apps/backend/models/` | Trained on **generated** data, never tested on a real depeg |
 
-## 🤖 Machine Learning Models
+### Next steps
 
-The system includes **three trained ML models**:
-
-1. **XGBoost Risk Scoring** - Predicts depeg probability using 7 engineered features
-2. **LSTM Liquidity Prediction** - Forecasts liquidity depth for multiple time horizons
-3. **Isolation Forest Anomaly Detection** - Detects market anomalies and crisis conditions
-
-📚 **Documentation**:
-
-- [ML Models Guide](docs/ML_MODELS.md) - Comprehensive model documentation
-- [Quick Start](docs/ML_QUICKSTART.md) - Get started with ML models in 5 minutes
+1. Connect one real price feed and show when each value was last updated.
+2. Replace the sample risk score with a simple, explainable rule on real prices.
+3. Test it on past depegs, such as USDC in March 2023, against "do nothing" and a fixed threshold.
+4. Only then see whether a trained model does better.
 
 ## 🏗️ Architecture
 
@@ -146,7 +140,7 @@ python services/risk_model.py
 
 # Expected output:
 # ✓ Generated 10,000 synthetic training samples
-# ✓ Trained XGBoost model (accuracy: 85%+)
+# ✓ Trained XGBoost model
 # ✓ Saved model to: models/risk_model_v1.pkl
 # ✓ Inference time: <100ms
 ```
@@ -182,7 +176,7 @@ pnpm dev
 - **Express API Docs**: http://localhost:8000/api/health
 - **Python ML API**: http://localhost:8001/docs (FastAPI auto-docs)
 
-## � Tech Stack
+## Tech Stack
 
 **Frontend**
 
@@ -244,7 +238,7 @@ pnpm dev
 
 **Performance**:
 
-- Accuracy: **85%+** on test set
+- Accuracy is only known on generated data, so it says nothing about real markets
 - Inference: **<100ms** per prediction
 - Model size: ~500KB (compressed XGBoost)
 
@@ -261,7 +255,7 @@ risk_score = (
 
 ### Demo Stress Scenarios
 
-Built-in simulation modes for impressive demos:
+Built-in simulation modes:
 
 - **SVB Crisis (March 2023)**: USDC depeg to $0.87
 - **UST Collapse (May 2022)**: Catastrophic algorithmic stablecoin failure

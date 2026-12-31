@@ -144,7 +144,7 @@ async def model_info():
         "model_type": "XGBoost Classifier",
         "version": "v1.0.0",
         "training_date": "2024-01-15",
-        "accuracy": 0.87,
+        "accuracy": None,  # not measured on real data
         "features": [
             "peg_deviation",
             "deviation_duration_hours",

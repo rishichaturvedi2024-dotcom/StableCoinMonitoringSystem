@@ -56,12 +56,10 @@ export default function DashboardPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="mb-2">Markets Overview</h1>
-            <p className="text-textSecondary">Real-time monitoring of all major stablecoins</p>
+            <p className="text-textSecondary">An overview of the major stablecoins</p>
           </div>
           <div className="flex items-center gap-2 text-sm text-textSecondary">
-            <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
-            <span>Live data</span>
-            <span className="text-textTertiary">Updated 2s ago</span>
+            <span>Sample data</span>
           </div>
         </div>
 
