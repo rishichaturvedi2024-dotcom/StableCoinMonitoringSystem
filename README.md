@@ -51,7 +51,7 @@ Do not use it to make financial decisions. What each part really does today:
 
 ### Key Components
 
-1. **Frontend (Next.js)**: Modern React dashboard with real-time risk visualization
+1. **Frontend (Next.js)**: React dashboard
 2. **TypeScript API (Express)**: REST endpoints for client communication
 3. **Python ML Service (FastAPI)**: Heavy ML computation and feature engineering
 4. **Data Layer**: CoinAPI.io (primary) + Binance API (backup/validation)
@@ -486,44 +486,6 @@ POST /api/risk/alerts/subscribe
   "webhook_url": "https://example.com/webhook"
 }
 ```
-
-## 🎯 Hackathon Demo Guide
-
-### Impressive Demo Flow
-
-1. **Show Normal Operation**
-   - Display USDT/USDC/DAI with low risk scores (10-20)
-   - Highlight real-time multi-exchange price feeds
-   - Show 7 feature metrics updating live
-
-2. **Trigger Stress Scenario**
-   - Run SVB crisis simulation: `GET /api/risk/USDC?simulation=svb_crisis`
-   - Watch risk score spike to 90+ (CRITICAL)
-   - Show feature breakdown (peg_deviation: 0.13, liquidity_score: 0.45)
-
-3. **Compare Stablecoins**
-   - Use `/api/risk/compare` endpoint
-   - Display side-by-side risk assessment
-   - Highlight differential risk profiles
-
-4. **Show ML Model Explainability**
-   - Call `/ml/model/info` to display feature importance
-   - Explain XGBoost decision-making
-   - Show 85%+ accuracy metrics
-
-5. **Real-Time Alerts**
-   - Subscribe to alerts with threshold=50
-   - Trigger moderate stress scenario
-   - Demo WebSocket alert delivery
-
-### Key Talking Points
-
-- **AI-Powered**: Real XGBoost model, not rules-based
-- **Production-Ready**: <200ms response time, 85%+ accuracy
-- **Multi-Exchange**: Aggregate data from 3 major exchanges
-- **Feature Engineering**: 7 sophisticated risk indicators
-- **Scalable**: Async Python services, horizontal scaling ready
-- **Demo-Optimized**: Built-in stress scenarios for wow factor
 
 ## 🔒 Production Considerations
 
