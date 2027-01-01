@@ -130,8 +130,8 @@ export default function ComparePage() {
                       onClick={() => toggleCoin(option.symbol)}
                       className={`px-4 py-2 rounded-lg border-2 transition-all ${
                         selectedCoins.includes(option.symbol)
-                          ? 'border-primary bg-primary text-white'
-                          : 'border-gray-300 bg-white text-gray-700 hover:border-primary'
+                          ? 'border-primary bg-primary text-black'
+                          : 'border-gray-300 bg-white text-textSecondary hover:border-primary'
                       }`}
                     >
                       {option.name} ({option.symbol})
@@ -150,8 +150,8 @@ export default function ComparePage() {
                       onClick={() => setTimePeriod(period.value)}
                       className={`px-4 py-2 rounded-lg transition-all ${
                         timePeriod === period.value
-                          ? 'bg-primary text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                          ? 'bg-primary text-black'
+                          : 'bg-gray-100 text-textSecondary hover:bg-gray-200'
                       }`}
                     >
                       {period.label}
@@ -241,7 +241,7 @@ export default function ComparePage() {
                 </tbody>
               </table>
               {comparisonData.length === 0 && !loading && (
-                <div className="text-center py-8 text-gray-500">
+                <div className="text-center py-8 text-textSecondary">
                   Select stablecoins to compare
                 </div>
               )}

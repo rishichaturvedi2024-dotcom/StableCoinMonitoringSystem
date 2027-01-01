@@ -20,10 +20,12 @@ module.exports = {
         /* TEXT */
         textPrimary: '#E5E7EB',
         textSecondary: '#9CA3AF',
-        textMuted: '#6B7280',
+        textMuted: '#8B95A5',
+        textTertiary: '#9CA3AF',
 
         /* NEON ACCENTS */
         primary: '#22D3EE',
+        'primary-hover': '#67E8F9',
         success: '#22C55E',
         warning: '#FACC15',
         danger: '#F43F5E',

@@ -138,9 +138,9 @@ export default function StablecoinDetailPage() {
     <DashboardLayout>
       <div className="space-y-6">
         {/* Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-primary to-primary-hover flex items-center justify-center text-white font-bold text-2xl shadow-soft">
+            <div className="w-16 h-16 rounded-xl bg-primary flex items-center justify-center text-black font-bold text-2xl shadow-soft">
               {displaySymbol.charAt(0).toUpperCase()}
             </div>
             <div>
@@ -216,7 +216,7 @@ export default function StablecoinDetailPage() {
                     disabled={historyLoading}
                     className={`px-3 py-1 text-sm rounded-lg transition-all ${
                       timePeriod === period.value
-                        ? 'bg-primary text-white'
+                        ? 'bg-primary text-black'
                         : 'text-textSecondary hover:bg-gray-100'
                     } ${historyLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
                   >
@@ -228,13 +228,13 @@ export default function StablecoinDetailPage() {
             <CardBody>
               {historyLoading ? (
                 <div className="h-80 flex items-center justify-center">
-                  <div className="text-gray-500">Loading chart data...</div>
+                  <div className="text-textSecondary">Loading chart data...</div>
                 </div>
               ) : history.length > 0 ? (
                 <PriceChart data={history} showDeviation={true} height={320} />
               ) : (
                 <div className="h-80 flex items-center justify-center">
-                  <div className="text-gray-500">No historical data available</div>
+                  <div className="text-textSecondary">No historical data available</div>
                 </div>
               )}
             </CardBody>
@@ -253,7 +253,7 @@ export default function StablecoinDetailPage() {
             <CardBody>
               {reservesLoading ? (
                 <div className="h-64 flex items-center justify-center">
-                  <div className="text-gray-500">Loading reserve data...</div>
+                  <div className="text-textSecondary">Loading reserve data...</div>
                 </div>
               ) : reserveItems.length > 0 ? (
                 <div className="space-y-4">
@@ -296,7 +296,7 @@ export default function StablecoinDetailPage() {
                 </div>
               ) : (
                 <div className="h-64 flex items-center justify-center">
-                  <div className="text-gray-500">No reserve data available</div>
+                  <div className="text-textSecondary">No reserve data available</div>
                 </div>
               )}
             </CardBody>
@@ -312,7 +312,7 @@ export default function StablecoinDetailPage() {
           <CardBody>
             {liquidityLoading ? (
               <div className="h-32 flex items-center justify-center">
-                <div className="text-gray-500">Loading liquidity data...</div>
+                <div className="text-textSecondary">Loading liquidity data...</div>
               </div>
             ) : liquidityMetrics.length > 0 ? (
               <div className="space-y-4">
@@ -322,7 +322,7 @@ export default function StablecoinDetailPage() {
                     <div className="flex-1">
                       <div className="relative h-8 bg-gray-100 rounded-lg overflow-hidden">
                         <div
-                          className="absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-primary-hover transition-all"
+                          className="absolute inset-y-0 left-0 bg-primary transition-all"
                           style={{ 
                             width: `${Math.min(
                               (parseFloat(metric.depth.replace(/[$,BMK]/g, '')) / 100) * 100, 
@@ -347,7 +347,7 @@ export default function StablecoinDetailPage() {
               </div>
             ) : (
               <div className="h-32 flex items-center justify-center">
-                <div className="text-gray-500">No liquidity data available</div>
+                <div className="text-textSecondary">No liquidity data available</div>
               </div>
             )}
           </CardBody>

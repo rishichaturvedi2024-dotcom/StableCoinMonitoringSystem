@@ -18,17 +18,16 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent" />
-        <div className="relative max-w-7xl mx-auto px-6 py-24">
+        <div className="relative max-w-7xl mx-auto px-6 py-12 sm:py-24">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left: Heading + CTAs */}
             <div className="space-y-8 animate-fade-in">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium">
-                <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                <div className="w-2 h-2 rounded-full bg-primary" />
                 <ChartBarIcon className="w-4 h-4" />
                 Real-time monitoring
               </div>
-              <h1 className="text-5xl font-bold text-textPrimary leading-tight">
+              <h1 className="text-3xl sm:text-5xl font-bold text-textPrimary leading-tight sm:leading-tight">
                 Institutional-Grade
                 <br />
                 <span className="text-primary">Stablecoin Intelligence</span>
@@ -37,7 +36,7 @@ export default function Home() {
                 Monitor risk, liquidity, and market dynamics across all major stablecoins. 
                 Professional analytics for institutional investors.
               </p>
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-4">
                 <Link href="/dashboard">
                   <Button variant="primary" size="lg">
                     View Dashboard
@@ -50,7 +49,7 @@ export default function Home() {
                 </Link>
 
               </div>
-              <div className="flex items-center gap-8 pt-4">
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-4">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <CurrencyDollarIcon className="w-8 h-8 text-primary" />
@@ -58,7 +57,7 @@ export default function Home() {
                   </div>
                   <div className="text-sm text-textSecondary">Total Value Monitored</div>
                 </div>
-                <div className="h-12 w-px bg-border" />
+                <div className="hidden sm:block h-12 w-px bg-border" />
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <ClockIcon className="w-8 h-8 text-primary" />
@@ -66,7 +65,7 @@ export default function Home() {
                   </div>
                   <div className="text-sm text-textSecondary">Real-time Tracking</div>
                 </div>
-                <div className="h-12 w-px bg-border" />
+                <div className="hidden sm:block h-12 w-px bg-border" />
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <CubeIcon className="w-8 h-8 text-primary" />
@@ -79,7 +78,6 @@ export default function Home() {
 
             {/* Right: Dashboard mockup */}
             <div className="relative animate-slide-up">
-              <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 to-transparent rounded-2xl blur-3xl" />
               <div className="relative bg-surface rounded-xl2 shadow-card border border-border p-6">
                 <div className="flex items-center gap-2 mb-4">
                   <div className="w-3 h-3 rounded-full bg-danger" />
@@ -141,7 +139,7 @@ export default function Home() {
           ].map((item, i) => (
             <div key={i} className="bg-surface rounded-xl2 shadow-card p-6 hover:shadow-cardHover transition-shadow">
               <div className={`w-12 h-12 ${item.color} rounded-lg mb-4 flex items-center justify-center`}>
-                <item.icon className="w-7 h-7 text-white" />
+                <item.icon className="w-7 h-7 text-black" />
               </div>
               <h3 className="text-lg font-semibold text-textPrimary mb-2">{item.label}</h3>
               <p className="text-sm text-textSecondary">{item.desc}</p>
@@ -167,7 +165,7 @@ export default function Home() {
               <h3 className="mb-2">Individual Metric Cards</h3>
               <p className="text-textSecondary">Tertiary headings for granular data points</p>
             </div>
-            <div className="grid grid-cols-3 gap-4 pt-4">
+            <div className="grid sm:grid-cols-3 gap-4 pt-4">
               <div>
                 <div className="text-3xl font-semibold text-textPrimary mb-1">$150.2B</div>
                 <div className="text-sm text-textSecondary">Large numbers with Inter font</div>
@@ -187,12 +185,12 @@ export default function Home() {
 
       {/* CTA Section */}
       <section className="max-w-7xl mx-auto px-6 py-16">
-        <div className="bg-gradient-to-br from-primary to-primary-hover rounded-2xl shadow-soft p-12 text-center text-white">
+        <div className="bg-primary rounded-2xl p-8 sm:p-12 text-center text-black">
           <h2 className="text-3xl font-bold mb-4">Start Monitoring Today</h2>
-          <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
+          <p className="text-xl mb-8 max-w-2xl mx-auto">
             Join institutional investors using StableWatch for comprehensive stablecoin intelligence.
           </p>
-          <div className="flex items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/dashboard">
               <Button variant="secondary" size="lg">
                 <RocketLaunchIcon className="w-5 h-5 mr-2 inline" />
@@ -200,7 +198,7 @@ export default function Home() {
               </Button>
             </Link>
             <Link href="/contact-sales">
-            <Button variant="outline" size="lg" className="border-white text-white hover:bg-white/10">
+            <Button variant="outline" size="lg" className="!border-black !text-black hover:!bg-black/10">
               <ArrowTrendingUpIcon className="w-5 h-5 mr-2 inline" />
               Contact Sales
             </Button>

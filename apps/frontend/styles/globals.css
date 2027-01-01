@@ -15,7 +15,7 @@
 
   --text-primary: #E5E7EB;
   --text-secondary: #9CA3AF;
-  --text-muted: #6B7280;
+  --text-muted: #8B95A5;
 
   --primary: #22D3EE;
   --success: #22C55E;
@@ -37,6 +37,19 @@ html, body {
   background: var(--bg);
   color: var(--text-primary);
   font-family: Inter, sans-serif;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@layer base {
+  h1 { font-size: 1.5rem; font-weight: 600; line-height: 1.3; }
+  h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+  h3 { font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
 }
 
 /* ======================

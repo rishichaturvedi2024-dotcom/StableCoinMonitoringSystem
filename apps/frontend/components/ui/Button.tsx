@@ -22,14 +22,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     disabled, 
     ...props 
   }, ref) => {
-    const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg';
+    const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed rounded-lg';
     
     const variantStyles = {
-      primary: 'bg-primary text-white hover:bg-primary-hover focus:ring-primary shadow-sm',
+      primary: 'bg-primary text-black hover:bg-primary-hover focus:ring-primary shadow-sm',
       secondary: 'bg-gray-100 text-textPrimary hover:bg-gray-200 focus:ring-gray-500',
       outline: 'border border-border text-textPrimary hover:bg-gray-50 focus:ring-primary',
       ghost: 'text-textSecondary hover:bg-gray-100 hover:text-textPrimary',
-      danger: 'bg-danger text-white hover:bg-danger-dark focus:ring-danger shadow-sm',
+      danger: 'bg-danger text-black hover:bg-danger/90 focus:ring-danger shadow-sm',
     };
     
     const sizeStyles = {

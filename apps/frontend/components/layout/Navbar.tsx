@@ -8,13 +8,14 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = () => {
   return (
-    <header className="h-16 bg-surface border-b border-border flex items-center justify-between px-6">
+    <header className="h-16 bg-surface border-b border-border flex items-center justify-between gap-4 px-4 md:px-6">
       {/* Search */}
       <div className="flex-1 max-w-xl">
         <div className="relative">
           <input
             type="text"
             placeholder="Search stablecoins, metrics..."
+            aria-label="Search stablecoins and metrics"
             className="w-full px-4 py-2 pl-10 bg-gray-50 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
           />
           <svg
@@ -36,7 +37,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
       {/* Right side */}
       <div className="flex items-center gap-4">
         {/* Notifications */}
-        <button className="relative p-2 text-textSecondary hover:text-textPrimary transition-colors">
+        <button aria-label="Notifications" className="relative p-2 text-textSecondary hover:text-textPrimary transition-colors">
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               strokeLinecap="round"
@@ -68,11 +69,11 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
         {/* User Profile */}
         <div className="flex items-center gap-3 pl-4 border-l border-border">
-          <div className="text-right">
+          <div className="hidden sm:block text-right">
             <div className="text-sm font-medium text-textPrimary">Investor Demo</div>
             <div className="text-xs text-textSecondary">demo@stablewatch.io</div>
           </div>
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-primary-hover flex items-center justify-center text-white font-medium text-sm shadow-soft">
+          <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-black font-medium text-sm shadow-soft">
             ID
           </div>
         </div>

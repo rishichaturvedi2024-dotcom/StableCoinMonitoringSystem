@@ -35,11 +35,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ className }) => {
   const pathname = usePathname();
 
   return (
-    <aside className={clsx('w-64 bg-surface border-r border-border flex flex-col', className)}>
+    <aside className={clsx('w-full md:w-64 bg-surface border-b md:border-b-0 md:border-r border-border flex flex-col', className)}>
       {/* Logo */}
-      <div className="h-16 flex items-center px-6 border-b border-border">
+      <div className="h-12 md:h-16 flex items-center px-4 md:px-6 md:border-b border-border">
         <Link href="/" className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-primary-hover flex items-center justify-center text-black font-bold text-lg shadow-soft">
+          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-black font-bold text-lg shadow-soft">
             S
           </div>
           <span className="font-semibold text-lg text-textPrimary">StableWatch</span>
@@ -47,7 +47,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ className }) => {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-3 py-6 space-y-1 overflow-y-auto">
+      {/* On a phone the links sit in one row that scrolls sideways */}
+      <nav aria-label="Dashboard" className="md:flex-1 flex md:flex-col gap-1 px-3 py-2 md:py-6 overflow-x-auto md:overflow-y-auto">
         {navigation.map((item) => {
           const isActive = item.exact
             ? pathname === item.href
@@ -59,8 +60,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ className }) => {
             <Link
               key={item.name}
               href={item.href}
+              aria-current={isActive ? 'page' : undefined}
               className={clsx(
-                'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200',
+                'flex items-center gap-3 px-3 py-2.5 rounded-lg whitespace-nowrap shrink-0 text-sm font-medium transition-all duration-200',
                 isActive
                   ? 'bg-primary text-black shadow-sm'
                   : 'text-textSecondary hover:bg-surfaceHover hover:text-textPrimary'
@@ -76,11 +78,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ className }) => {
       </nav>
 
       {/* Footer */}
-      <div className="p-4 border-t border-border">
+      <div className="hidden md:block p-4 border-t border-border">
         <div className="px-3 py-2.5 rounded-lg bg-surfaceElevated text-xs text-textTertiary">
           <div className="font-medium text-textSecondary mb-1">System Status</div>
           <div className="flex items-center gap-1.5">
-            <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
+            <div className="w-2 h-2 rounded-full bg-success" />
             <span>All systems operational</span>
           </div>
         </div>

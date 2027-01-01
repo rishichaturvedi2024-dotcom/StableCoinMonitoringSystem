@@ -122,7 +122,7 @@ export function MarketCapTrends({ limit = 5, days = 30 }: MarketCapTrendsProps) 
           <button
             onClick={() => setSelectedPeriod(30)}
             className={`px-3 py-1 text-sm rounded-lg ${
-              selectedPeriod === 30 ? 'bg-primary text-white' : 'text-textSecondary hover:bg-gray-100'
+              selectedPeriod === 30 ? 'bg-primary text-black' : 'text-textSecondary hover:bg-gray-100'
             }`}
           >
             30D
@@ -130,7 +130,7 @@ export function MarketCapTrends({ limit = 5, days = 30 }: MarketCapTrendsProps) 
           <button
             onClick={() => setSelectedPeriod(90)}
             className={`px-3 py-1 text-sm rounded-lg ${
-              selectedPeriod === 90 ? 'bg-primary text-white' : 'text-textSecondary hover:bg-gray-100'
+              selectedPeriod === 90 ? 'bg-primary text-black' : 'text-textSecondary hover:bg-gray-100'
             }`}
           >
             90D
@@ -138,7 +138,7 @@ export function MarketCapTrends({ limit = 5, days = 30 }: MarketCapTrendsProps) 
           <button
             onClick={() => setSelectedPeriod(180)}
             className={`px-3 py-1 text-sm rounded-lg ${
-              selectedPeriod === 180 ? 'bg-primary text-white' : 'text-textSecondary hover:bg-gray-100'
+              selectedPeriod === 180 ? 'bg-primary text-black' : 'text-textSecondary hover:bg-gray-100'
             }`}
           >
             180D
@@ -146,7 +146,7 @@ export function MarketCapTrends({ limit = 5, days = 30 }: MarketCapTrendsProps) 
           <button
             onClick={() => setSelectedPeriod(365)}
             className={`px-3 py-1 text-sm rounded-lg ${
-              selectedPeriod === 365 ? 'bg-primary text-white' : 'text-textSecondary hover:bg-gray-100'
+              selectedPeriod === 365 ? 'bg-primary text-black' : 'text-textSecondary hover:bg-gray-100'
             }`}
           >
             1Y
